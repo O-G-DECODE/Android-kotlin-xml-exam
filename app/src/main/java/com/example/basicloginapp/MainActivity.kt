@@ -18,6 +18,11 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val toastButton = findViewById<Button>(R.id.button3)
+        toastButton.setOnClickListener {
+            Toast.makeText(this, "Its Worked" , Toast.LENGTH_LONG).show()
+
+        }
 
 
     }
