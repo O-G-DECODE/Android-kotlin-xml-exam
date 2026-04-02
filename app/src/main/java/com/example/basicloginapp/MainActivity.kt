@@ -1,5 +1,6 @@
 package com.example.basicloginapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.Toast
@@ -21,9 +22,14 @@ class MainActivity : AppCompatActivity() {
         val toastButton = findViewById<Button>(R.id.button3)
         toastButton.setOnClickListener {
             Toast.makeText(this, "Its Worked" , Toast.LENGTH_LONG).show()
-
         }
-
+        val secondActivity = findViewById<Button>(R.id.button4)
+        val username = "anand@gmail.com"
+        secondActivity.setOnClickListener {
+         val intent = Intent(this, SecondActivity::class.java)
+            intent.putExtra("Username", username)
+            startActivity(intent)
+        }
 
     }
 }
