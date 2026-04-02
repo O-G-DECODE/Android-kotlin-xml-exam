@@ -1,11 +1,14 @@
 package com.example.basicloginapp
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.NotificationCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
@@ -26,9 +29,24 @@ class MainActivity : AppCompatActivity() {
         val secondActivity = findViewById<Button>(R.id.button4)
         val username = "anand@gmail.com"
         secondActivity.setOnClickListener {
-         val intent = Intent(this, SecondActivity::class.java)
+         var intent = Intent(this, SecondActivity::class.java)
             intent.putExtra("Username", username)
             startActivity(intent)
+        }
+        val notificatiionButton = findViewById<Button>(R.id.button5)
+        notificatiionButton.setOnClickListener {
+            val channelId = "mychannel"
+            val channel = NotificationChannel(channelId,"Mychannel", NotificationManager.IMPORTANCE_DEFAULT)
+            val manager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(channel)
+
+            val builder = NotificationCompat.Builder(this,channelId)
+                .setSmallIcon(android.R.drawable.ic_dialog_alert)
+                .setContentTitle("Exam Notification")
+                .setContentText("This  is a simple notification")
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            manager.notify(1,builder.build())
+
         }
 
     }
