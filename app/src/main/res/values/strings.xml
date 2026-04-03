@@ -3,4 +3,5 @@
     <string name="toastButton">Toast</string>
     <string name="secondScreen">Second Page</string>
     <string name="Notification">Notification</string>
+    <string name="exit">Remove Username</string>
 </resources>

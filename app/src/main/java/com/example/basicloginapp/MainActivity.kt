@@ -36,18 +36,19 @@ class MainActivity : AppCompatActivity() {
         val notificatiionButton = findViewById<Button>(R.id.button5)
         notificatiionButton.setOnClickListener {
             val channelId = "mychannel"
-            val channel = NotificationChannel(channelId,"Mychannel", NotificationManager.IMPORTANCE_DEFAULT)
+            val channel = NotificationChannel(channelId, "channel" , NotificationManager.IMPORTANCE_DEFAULT)
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(channel)
 
             val builder = NotificationCompat.Builder(this,channelId)
-                .setSmallIcon(android.R.drawable.ic_dialog_alert)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("Exam Notification")
-                .setContentText("This  is a simple notification")
+                .setContentText("this is a smiple notification")
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             manager.notify(1,builder.build())
 
         }
 
+        }
+
     }
-}
