@@ -8,6 +8,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.viewpager2.widget.ViewPager2
+import com.example.basicloginapp.adapter.MyTabAdapter
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 
 class SecondActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,7 +38,17 @@ class SecondActivity : AppCompatActivity() {
                 .setNegativeButton("no", null)
                 .show()
         }
-
+        val tablayout = findViewById<TabLayout>(R.id.tabLayout)
+        val viewPage = findViewById<ViewPager2>(R.id.view)
+        viewPage.adapter = MyTabAdapter(this)
+        TabLayoutMediator(tablayout, viewPage){
+            tab,position ->
+            when(position){
+                0 -> tab.text = "Monday"
+                1 -> tab.text = "Tuesday"
+                2 -> tab.text = "Wednesday"
+            }
+        }.attach()
 
     }
 }

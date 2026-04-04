@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.basicloginapp.Fragments.FirstFragment
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,31 +25,49 @@ class MainActivity : AppCompatActivity() {
         }
         val toastButton = findViewById<Button>(R.id.button3)
         toastButton.setOnClickListener {
-            Toast.makeText(this, "Its Worked" , Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Its Worked", Toast.LENGTH_LONG).show()
         }
         val secondActivity = findViewById<Button>(R.id.button4)
         val username = "anand@gmail.com"
         secondActivity.setOnClickListener {
-         var intent = Intent(this, SecondActivity::class.java)
+            var intent = Intent(this, SecondActivity::class.java)
             intent.putExtra("Username", username)
             startActivity(intent)
         }
         val notificatiionButton = findViewById<Button>(R.id.button5)
         notificatiionButton.setOnClickListener {
             val channelId = "mychannel"
-            val channel = NotificationChannel(channelId, "channel" , NotificationManager.IMPORTANCE_DEFAULT)
+            val channel =
+                NotificationChannel(channelId, "channel", NotificationManager.IMPORTANCE_DEFAULT)
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(channel)
 
-            val builder = NotificationCompat.Builder(this,channelId)
+            val builder = NotificationCompat.Builder(this, channelId)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("Exam Notification")
                 .setContentText("this is a smiple notification")
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-            manager.notify(1,builder.build())
+            manager.notify(1, builder.build())
+
+        }
+        val fragmentBtn = findViewById<Button>(R.id.button2)
+        fragmentBtn.setOnClickListener {
+            val fragmentManager = supportFragmentManager
+            val transaction = fragmentManager.beginTransaction()
+            transaction.replace(R.id.Fragment_container, FirstFragment())
+            transaction.commit()
+        }
+
+        val closeBtn = findViewById<Button>(R.id.button6)
+        closeBtn.setOnClickListener {
+            val fragment = supportFragmentManager.findFragmentById(R.id.Fragment_container)
+
+            if (fragment != null) {
+                supportFragmentManager.beginTransaction()
+                    .remove(fragment)
+                    .commit()
+            }
 
         }
 
-        }
-
-    }
+    }}
